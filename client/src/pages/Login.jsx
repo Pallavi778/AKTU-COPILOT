@@ -64,7 +64,7 @@ function Login() {
         </h2>
 
         <p style={{ textAlign: 'center', color: 'rgba(255,255,255,0.75)', marginBottom: '25px', marginTop: '-15px' }}>
-          Sign in to your account
+        If already registered, then login
         </p>
 
         {error && (
@@ -156,7 +156,7 @@ function Login() {
         </form>
 
         <p style={{ textAlign: 'center', marginTop: '22px', color: 'rgba(255,255,255,0.75)' }}>
-          Don't have an account?{' '}
+           New User?{' '}
           <Link
             to="/register"
             style={{
@@ -165,7 +165,7 @@ function Login() {
               textDecoration: 'underline',
             }}
           >
-            Register
+            Register First
           </Link>
         </p>
       </div>

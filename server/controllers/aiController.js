@@ -2,6 +2,7 @@ const Subject = require("../models/Subject");
 const Pyq = require("../models/Pyq");
 const { generateContent } = require("../services/aiService");
 const { extractPDFText } = require("../utils/pdfExtractor");
+// this extractpdf contains data present in our papers pdf
 
 /*
 |--------------------------------------------------------------------------
@@ -26,10 +27,22 @@ const normalizeText = (text = "") => {
         .normalize("NFKD")
         .replace(/[\u0300-\u036f]/g, "")
         .replace(/&/g, " and ")
+        // agar kahi bhi & likha ho to use AND kr deta hai 
         .replace(/[^a-z0-9\s]/g, " ")
+        // ^ means not , mtlb agar a-z0-9 iske alawa kuch bhi ho hello@world likha jaye galti se 
+        // to use space bna do " " to hello world ho jayega  
         .replace(/\b(and|of|the|for|in|on|a|an)\b/g, " ")
+        // This removes words that aren't useful for subject matching.
+        // For example:
+        // Design and Analysis of Algorithms
+       // becomes approximately:
+      // Design Analysis Algorithms
         .replace(/\s+/g, " ")
+//         \s+
+// Means:
+// One or more whitespace characters.
         .trim();
+      // ye aage aur peeche se white spaces hata deta hai 
 };
 
 
@@ -44,7 +57,8 @@ const getWords = (text = "") => {
         .split(" ")
         .filter(Boolean);
 };
-
+// .split do split hello world has 'hello' , 'world' and .filter boolean means if while split we 
+// get space as there are many spaces then filter false values like space 
 
 /*
 |--------------------------------------------------------------------------
@@ -63,7 +77,7 @@ const getAcronym = (text = "") => {
         .map(word => word[0])
         .join("");
 };
-
+// ["design", "analysis", "algorithms"] .map(word => word[0]) do ["d", "a", "a"] then join Produces daa 
 
 /*
 |--------------------------------------------------------------------------
