@@ -94,6 +94,7 @@ function Login() {
               value={formData.email}
               onChange={handleChange}
               placeholder="Enter your email"
+              autoComplete="email"
               required
               style={{
                 width: '100%',
@@ -119,6 +120,7 @@ function Login() {
               value={formData.password}
               onChange={handleChange}
               placeholder="Enter your password"
+              autoComplete="current-password"
               required
               style={{
                 width: '100%',
@@ -156,7 +158,7 @@ function Login() {
         </form>
 
         <p style={{ textAlign: 'center', marginTop: '22px', color: 'rgba(255,255,255,0.75)' }}>
-           New User?{' '}
+          Don't have an account?{' '}
           <Link
             to="/register"
             style={{
