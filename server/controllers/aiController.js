@@ -749,18 +749,30 @@ ${allQuestions}
         });
 
 
-    } catch (err) {
+        } catch (err) {
 
         console.error(
             "AI PREDICT ERROR:",
             err
         );
 
+        // Gemini is busy
+        const isBusy =
+            err.status === 503 ||
+            err.status === 429 ||
+            err.message?.includes("UNAVAILABLE");
+
+        if (isBusy) {
+            return res.status(503).json({
+                success: false,
+                message: "The AI is busy right now. Please try again in a minute."
+            });
+        }
+
+        // any other error
         return res.status(500).json({
             success: false,
-            message:
-                err.message ||
-                "Failed to generate prediction"
+            message: "Failed to generate prediction. Please try again."
         });
     }
 };

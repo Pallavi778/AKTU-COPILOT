@@ -92,8 +92,6 @@ const Predictor = () => {
         </p>
 
       </div>
-
-
       {/* ================= SUBJECT INPUT ================= */}
       <div className="
         bg-slate-900/60
