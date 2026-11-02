@@ -44,14 +44,6 @@ const normalizeText = (text = "") => {
         .trim();
       // ye aage aur peeche se white spaces hata deta hai 
 };
-
-
-/*
-|--------------------------------------------------------------------------
-| GET WORDS
-|--------------------------------------------------------------------------
-*/
-
 const getWords = (text = "") => {
     return normalizeText(text)
         .split(" ")
@@ -98,7 +90,6 @@ const levenshteinDistance = (a = "", b = "") => {
         { length: a.length + 1 },
         () => Array(b.length + 1).fill(0)
     );
-
     for (let i = 0; i <= a.length; i++) {
         matrix[i][0] = i;
     }
@@ -643,60 +634,151 @@ ${text}
         |--------------------------------------------------------------------------
         */
 
-        const prompt = `
-You are an AKTU Examination Expert.
+//         const prompt = `
+// You are an AKTU Examination Expert.
 
-You are analyzing previous year question papers for:
+// You are analyzing previous year question papers for:
 
-SUBJECT:
-${cleanSubjectName}
+// SUBJECT:
+// ${cleanSubjectName}
 
-Your task is to analyze ONLY the supplied previous year question papers (2023 onwards) and identify repeated patterns, important topics, and likely questions for the next examination.
+// Your task is to analyze ONLY the supplied previous year question papers (2023 onwards) and identify repeated patterns, important topics, and likely questions for the next examination.
 
-IMPORTANT RULES:
+// IMPORTANT RULES:
 
-1. Base your analysis ONLY on the supplied question papers.
-2. Do not invent questions unrelated to the papers.
-3. Do not use outside knowledge.
-4. Give higher importance to topics/questions that appear repeatedly.
-5. Clearly distinguish repeated topics from predicted questions.
-6. Do not mention that these predictions are guaranteed.
-7. Do not include unnecessary introductory text.
-8. Keep the response structured and easy for a student to read.
-9. Use proper Markdown headings, numbered lists and bullet points.
-10. Return ONLY the following sections.
+// 1. Base your analysis ONLY on the supplied question papers.
+// 2. Do not invent questions unrelated to the papers.
+// 3. Do not use outside knowledge.
+// 4. Give higher importance to topics/questions that appear repeatedly.
+// 5. Clearly distinguish repeated topics from predicted questions.
+// 6. Do not mention that these predictions are guaranteed.
+// 7. Do not include unnecessary introductory text.
+// 8. Keep the response structured and easy for a student to read.
+// 9. Use proper Markdown headings, numbered lists and bullet points.
+// 10. Return ONLY the following sections.
 
-# Most Repeated Topics
+// # Most Repeated Topics
 
-Identify the topics that appear repeatedly across the supplied papers.
+// Identify the topics that appear repeatedly across the supplied papers.
 
-For each topic, briefly explain why it is important based on the papers.
+// For each topic, briefly explain why it is important based on the papers.
 
-# Frequently Asked Long Questions
+// # Frequently Asked Long Questions
 
-List the major long-answer questions or question patterns that repeatedly appear.
+// List the major long-answer questions or question patterns that repeatedly appear.
 
-# Frequently Asked Short Questions
+// # Frequently Asked Short Questions
 
-List important short-answer questions or concepts that repeatedly appear.
+// List important short-answer questions or concepts that repeatedly appear.
 
-# Predicted Questions for Next Exam
+// # Predicted Questions for Next Exam
 
-Based ONLY on repetition and patterns in the supplied papers, provide the most likely questions/topics for the next examination.
+// Based ONLY on repetition and patterns in the supplied papers, provide the most likely questions/topics for the next examination.
 
-Organize them clearly.
+// Organize them clearly.
 
-# Confidence Score
+// # Confidence Score
 
-Give an overall confidence percentage based on how strongly the supplied papers support the prediction.
+// Give an overall confidence percentage based on how strongly the supplied papers support the prediction.
 
-Also briefly explain why the confidence is high, medium, or low.
+// Also briefly explain why the confidence is high, medium, or low.
+
+// QUESTION PAPERS:
+
+// ${allQuestions}
+// `;
+// const prompt = `
+// You are an AKTU exam expert. Analyze ONLY the question papers below (${MIN_YEAR} onwards) for this subject: ${cleanSubjectName}.
+
+// Rules:
+// - Use only the papers given. Do not add outside questions or knowledge.
+// - Ignore page numbers, headers and general exam instructions.
+// - Count in how many papers each topic or question appears. More repeats = more important.
+// - Write the paper year(s) next to every item.
+// - No introduction and no closing text. Return only the sections below, in Markdown.
+// - Keep the answer short and easy to read.
+
+// # Most Repeated Topics
+// Top 8 topics. Format: Topic - appeared in X papers (years) - one short reason.
+
+// # Frequently Asked Long Questions
+// Up to 6 long-answer questions or patterns that repeat, with years.
+
+// # Frequently Asked Short Questions
+// Up to 8 short questions or concepts that repeat, with years.
+
+// # Predicted Questions for Next Exam
+// Up to 8 likely questions or topics, based only on repetition. Next to each write "Seen in: (years)".
+
+// # Confidence
+// High, Medium or Low, with one sentence of reason based on how many papers were given and how much they repeat.
+
+// QUESTION PAPERS:
+// ${allQuestions}
+// `;
+const prompt = `
+# TASK
+You are an AKTU exam analyst. Study ONLY the question papers given below.
+They are from ${MIN_YEAR} onwards, for the subject: ${cleanSubjectName}.
+Find which topics and questions repeat the most. Then predict what is likely in the next exam.
+
+# CONSTRAINTS / RULES
+
+Source rules:
+- Use only the papers given. Do not add outside questions or outside knowledge.
+- Ignore page numbers, headers, roll number boxes and general exam instructions.
+- If text looks broken or unclear, skip it. Do not guess.
+
+Counting rules:
+- First, count how many different papers are given. Note their years.
+- Count each topic once per paper, even if it appears many times in that paper.
+- Treat the same question worded differently as ONE item. Group them together.
+- A topic is also the same if only the example or numbers change.
+- Rank by number of papers first. If tied, rank the more recent year higher.
+- Write the paper year(s) next to every item. Never invent a year.
+- Never say a topic appeared in more papers than were given.
+
+Prediction rules:
+- Base predictions only on repetition and on patterns in the given papers.
+- Rank higher: topics that repeat often AND appeared in the latest papers.
+- Rank higher: topics that repeated often in the past but are missing from the latest paper (they may be due).
+- Do not predict any topic that never appeared in the given papers.
+- Keep long and short question types separate. Long questions stay long, short stay short.
+
+Style rules:
+- No introduction and no closing text.
+- Use simple, short sentences and easy words.
+- Return only the sections below, in Markdown, in this exact order.
+- If a section has fewer items than the limit, show only the real ones. Do not pad.
+
+# OUTPUT
+
+## Papers Analyzed
+Total papers: N. Years: (list).
+
+## Most Repeated Topics
+Top 8. One line each:
+Topic - in X of N papers (years) - one short reason.
+
+## Frequently Asked Long Questions
+Up to 6. One line each:
+Question or pattern - in X of N papers (years) - marks if shown in the paper.
+
+## Frequently Asked Short Questions
+Up to 8. One line each:
+Question or concept - in X of N papers (years).
+
+## Predicted Questions for Next Exam
+Up to 8, best first. One line each:
+Question or topic - Seen in: (years) - Long or Short - Why: repeated / due.
+
+## Confidence
+High, Medium or Low. One sentence of reason. Base it on how many papers were given and how much they repeat.
+(High = 5 or more papers with clear repeats. Medium = 3-4 papers or some repeats. Low = 1-2 papers or few repeats.)
 
 QUESTION PAPERS:
-
 ${allQuestions}
 `;
-
 
         /*
         |--------------------------------------------------------------------------

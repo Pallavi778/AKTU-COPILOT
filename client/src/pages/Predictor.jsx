@@ -87,8 +87,10 @@ const Predictor = () => {
           max-w-2xl
           leading-6
         ">
-          Analyze previous year question papers and discover the
-          most important topics and questions for your next AKTU exam.
+          **Note:** The AI Paper Predictor may occasionally be unavailable or
+           take longer to respond due to high traffic or temporary service limitations.
+            Please try again after some time if you experience any issues. Thank you for your patience!
+.
         </p>
 
       </div>
@@ -217,7 +219,7 @@ const Predictor = () => {
                 text-slate-400
                 mt-1
               ">
-                AI is identifying repeated topics and likely questions...
+               Please wait while the AI is identifying repeated topics and likely questions...
               </p>
 
             </div>

@@ -13,9 +13,9 @@ import PYQRepository from './pages/PYQRepository';
 import PYQAnalytics from './pages/PYQAnalytics';
 import NotesRepository from './pages/NotesRepository';
 import Predictor from "./pages/Predictor";
-// import VivaPrep from './pages/VivaPrep';
-// import StudyPlanner from './pages/StudyPlanner';
-import ScholarshipHub from './pages/ScholarshipHub';
+import Feedback from './pages/Feedback';
+import Reviews from './pages/Reviews';
+import ScholarshipHub from './pages/ScholarshipHub'  
 // import NoticeTracker from './pages/NoticeTracker';
 import Profile from './pages/Profile';
 function App() {
@@ -37,6 +37,8 @@ function App() {
               <Route path="/notes" element={<NotesRepository />} />
               <Route path="/scholarships" element={<ScholarshipHub />} />
               <Route path="/profile" element={<Profile />} />
+              <Route path="/feedback" element={<Feedback />} />
+              <Route path="/reviews" element={<Reviews />} />
             </Route>
           </Route>
 

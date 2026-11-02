@@ -15,8 +15,6 @@ async function generateContent(prompt) {
         contents: prompt,
       });
       console.log(response);
-  console.log("Token usage:", response.usageMetadata);
-  console.log("Finish reason:", response.candidates?.[0]?.finishReason);
       return response.text;
     } catch (err) {
       const busy = err.status === 503 || err.status === 429;
