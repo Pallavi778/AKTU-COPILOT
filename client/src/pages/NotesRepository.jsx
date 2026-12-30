@@ -42,7 +42,7 @@ return ( <div className="w-full min-h-[80vh] flex items-center justify-center px
 
             {/* Google Drive Link */}
             <a
-                href="https://drive.google.com/drive/folders/1KVNtLAuAv7oMbJj8JPr8dpSCjhFrPNnq"
+                href="https://drive.google.com/drive/folders/1iebOEYcCJKexGpo8TbRs6BxqUZ8zDjMr?usp=drive_link"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="
